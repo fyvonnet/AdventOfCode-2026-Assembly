@@ -28,6 +28,7 @@ _start:
         call    line_length
         mv      s2, a0
 
+        # remove newlines from input 
         la      t0, input
         la      t1, input
         li      t2, '\n'
@@ -45,6 +46,7 @@ loop_input_end:
         li      t0, MAX_TREES * SIZEOF_COORD
         sub     sp, sp, t0
 
+        # list all tree's coordinates
         la      t0, input
         mv      t1, sp
         clr     t2
@@ -79,19 +81,19 @@ loop_inner:
         lw      t0, COORD_C(s1) # x2
         lw      t1, COORD_R(s1) # y2
         bltz    t1, loop_outer_next
-        sub     t2, t0, s3      # delta(x) = x2 - x1
-        sub     t3, t1, s4      # delta(y) = y2 - y1
-        sub     a0, s3, t3      # C_x = x1 - delta(y)
-        add     a1, s4, t2      # C_y = y1 + delta(x)
-        sub     s5, t0, t3      # D_x = x2 - delta(y)
-        add     s6, t1, t2      # D_y = y2 + delta(x)
+        sub     t2, t0, s3      # Δx = x2 - x1
+        sub     t3, t1, s4      # Δy = y2 - y1
+        sub     a0, s3, t3      # Cx = x1 - Δy
+        add     a1, s4, t2      # Cy = y1 + Δx
+        sub     s5, t0, t3      # Dx = x2 - Δy
+        add     s6, t1, t2      # Dy = y2 + Δx
         mv      a2, s2
-        call    is_tree
+        call    is_tree         # check if C is a tree coordinate
         bnez    a0, loop_inner_next
         mv      a0, s5
         mv      a1, s6
         mv      a2, s2
-        call    is_tree
+        call    is_tree         # check if D is a tree coordinate
         bnez    a0, loop_inner_next
         inc     s7
 loop_inner_next:
