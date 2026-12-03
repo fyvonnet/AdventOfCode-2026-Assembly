@@ -75,9 +75,8 @@ loop_outer:
         lw      s3, COORD_C(s0) # x1
         lw      s4, COORD_R(s0) # y1
         bltz    s4, loop_outer_end
-        mv      s1, sp
+        addi    s1, s0, SIZEOF_COORD
 loop_inner:
-        beq     s0, s1, loop_inner_next
         lw      t0, COORD_C(s1) # x2
         lw      t1, COORD_R(s1) # y2
         bltz    t1, loop_outer_next
@@ -105,7 +104,7 @@ loop_outer_next:
 loop_outer_end:
 
         la      a0, fmt_int
-        srli    a1, s7, 2       # divide count by 4
+        srli    a1, s7, 1       # divide count by 2
         call    printf
         
         exit
