@@ -69,32 +69,36 @@ loop_coords_end:
         sw      t0, COORD_C(t1)
         sw      t0, COORD_R(t1)
 
-        clr     s7
+        # every pair of points is a possible square side
+        clr     s7              # valid sides counts
         mv      s0, sp
 loop_outer:
-        lw      s3, COORD_C(s0) # x1
-        lw      s4, COORD_R(s0) # y1
+        lw      s3, COORD_C(s0) # C1
+        lw      s4, COORD_R(s0) # R1
         bltz    s4, loop_outer_end
         addi    s1, s0, SIZEOF_COORD
 loop_inner:
-        lw      t0, COORD_C(s1) # x2
-        lw      t1, COORD_R(s1) # y2
+        lw      t0, COORD_C(s1) # C2
+        lw      t1, COORD_R(s1) # R2
         bltz    t1, loop_outer_next
-        sub     t2, t0, s3      # Δx = x2 - x1
-        sub     t3, t1, s4      # Δy = y2 - y1
-        sub     a0, s3, t3      # Cx = x1 - Δy
-        add     a1, s4, t2      # Cy = y1 + Δx
-        sub     s5, t0, t3      # Dx = x2 - Δy
-        add     s6, t1, t2      # Dy = y2 + Δx
+        # distances between points 1 and 2:
+        sub     t2, s3, t0      # a = C1 - C2
+        sub     t3, s4, t1      # b = R1 - R2
+        # coordinates for points 3 and 4
+        add     a0, s3, t3      # C3 = C1 + b
+        sub     a1, s4, t2      # R3 = R1 - a
+        add     s5, t0, t3      # C4 = C2 + b
+        sub     s6, t1, t2      # R4 = R2 - a
+        # find if points 3 and 4 are valid
         mv      a2, s2
-        call    is_tree         # check if C is a tree coordinate
+        call    is_tree
         bnez    a0, loop_inner_next
         mv      a0, s5
         mv      a1, s6
         mv      a2, s2
-        call    is_tree         # check if D is a tree coordinate
+        call    is_tree
         bnez    a0, loop_inner_next
-        inc     s7
+        inc     s7              # one more valid side
 loop_inner_next:
         inc     s1, SIZEOF_COORD
         j       loop_inner
