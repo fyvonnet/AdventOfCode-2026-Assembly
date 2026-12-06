@@ -170,3 +170,18 @@ loop_line_length_end:
         func_end line_length
 
 
+        # a0: string
+        # a1: char
+        .globl move_to_next_char
+        func_begin move_to_next_char
+move_to_next_char:
+        inc     a0
+loop_move_to_next_char:
+        lb      t0, (a0)
+        beq     t0, a1, move_to_next_char_ret
+        inc     a0
+        j       loop_move_to_next_char
+move_to_next_char_ret:
+        ret
+        func_end move_to_next_char
+
