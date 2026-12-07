@@ -119,6 +119,22 @@ memset_ret:
         .size   memset, . - memset
 
 
+        # a0: dest
+        # a1: src
+        # a2: n
+        .globl memcpy
+        .type memcpy, @function
+memcpy:
+        lb      t0, (a1)
+        sb      t0, (a0)
+        inc     a0
+        inc     a1
+        dec     a2
+        bnez    a2, memcpy
+        ret
+        .size   memcpy, . - memcpy
+
+
         .globl parse_integer
         .type parse_integer, @function
 parse_integer:
