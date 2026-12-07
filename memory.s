@@ -75,7 +75,7 @@ heap_alloc:
         sd      ra, (sp)
         mv      a1, a0
         la      a0, __heap_bottom
-        call    arena_init
+        call    arena_alloc
         ld      ra, (sp)
         inc     sp, 16
         ret
