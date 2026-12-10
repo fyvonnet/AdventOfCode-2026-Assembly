@@ -21,6 +21,8 @@ deque_create:
         sd      s0, 0 * 8(sp)
         sd      ra, 1 * 8(sp)
 
+        mv      s0, a0
+
         call    pool_alloc
         sd      s0, DEQUE_POOL(a0)
         sd      x0, DEQUE_HEAD(a0)
