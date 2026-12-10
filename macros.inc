@@ -39,6 +39,11 @@
         call    exit
 	.endm
 
+	.macro	FUNC_BEGIN_GLOB func
+        .globl  \func
+	.type	\func, @function
+	.endm
+
 	.macro	FUNC_BEGIN func
 	.type	\func, @function
 	.endm
